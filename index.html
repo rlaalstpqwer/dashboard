@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#131a37">
+  <title>대학 등록금은 얼마나 달라졌을까?</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="data.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <a href="#top" class="brand"><span class="brand-mark" aria-hidden="true">✦</span> 대학 등록금</a>
+    <nav aria-label="페이지 이동">
+      <a href="#analysis">데이터 탐색</a>
+      <a href="#media">보고서·영상</a>
+    </nav>
+  </header>
+  <main id="top">
+    <section class="hero">
+      <div class="hero-inner">
+        <div class="hero-copy">
+          <p class="eyebrow">2025 <span>→</span> 2026</p>
+          <h1>대학 등록금,<br><em>얼마나 달라졌을까?</em></h1>
+          <p class="hero-description">비교 가능한 대학·캠퍼스 237곳의 등록금 변화를<br class="desktop"> 설립유형과 지역별로 살펴보세요.</p>
+          <a class="hero-link" href="#analysis">데이터 탐색 <span aria-hidden="true">↘</span></a>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <div class="star star-blue"></div>
+          <div class="star star-yellow"></div>
+          <div class="star star-red"></div>
+          <div class="baseline"></div>
+          <div class="mascot">
+            <div class="mascot-ear left"></div><div class="mascot-ear right"></div>
+            <div class="mascot-body"></div>
+            <div class="mascot-face"><i class="eye left"></i><i class="eye right"></i><i class="muzzle left"></i><i class="muzzle right"></i><i class="nose"></i><i class="mouth"></i><i class="whiskers left"></i><i class="whiskers right"></i></div>
+            <i class="paw left"></i><i class="paw right"></i>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="analysis" class="container analysis" aria-labelledby="analysis-title">
+      <div class="section-heading">
+        <h2 id="analysis-title">등록금 데이터 탐색</h2>
+        <p>설립유형과 지역을 함께 선택할 수 있어요.</p>
+      </div>
+      <form id="filters" class="filters">
+        <fieldset>
+          <legend>설립유형</legend>
+          <div class="segmented">
+            <label><input type="radio" name="schoolType" value="all" checked><span>전체</span></label>
+            <label><input type="radio" name="schoolType" value="사립"><span>사립</span></label>
+            <label><input type="radio" name="schoolType" value="공립"><span>공립</span></label>
+            <label><input type="radio" name="schoolType" value="국립"><span>국립</span></label>
+          </div>
+        </fieldset>
+        <div class="region-filter">
+          <label for="region">지역</label>
+          <select id="region" name="region"><option value="all">전체 지역</option></select>
+        </div>
+        <button class="reset" type="reset">필터 초기화 <span aria-hidden="true">↺</span></button>
+      </form>
+      <p id="filter-status" class="filter-status" role="status"></p>
+      <div class="kpis">
+        <div class="kpi"><p>비교 대상</p><strong id="count">—</strong><small>대학·캠퍼스</small></div>
+        <div class="kpi"><p><i class="legend-dot period-old"></i> 2025년 평균</p><strong id="previous">—</strong><small>만 원</small></div>
+        <div class="kpi"><p><i class="legend-dot period-new"></i> 2026년 평균</p><strong id="current">—</strong><small>만 원</small></div>
+        <div class="kpi highlight"><p>평균 등록금 증감률</p><strong id="rate">—</strong><small id="difference">—</small></div>
+      </div>
+      <div class="results">
+        <section class="panel region-panel" aria-labelledby="regional-title">
+          <div class="panel-heading"><div><h3 id="regional-title">지역별 평균 등록금</h3><p>지역 이름을 선택하면 해당 지역으로 좁혀볼 수 있어요.</p></div><span class="unit">만 원</span></div>
+          <div class="chart-key"><span><i class="legend-dot period-old"></i> 2025년</span><span><i class="legend-dot period-new"></i> 2026년</span></div>
+          <div id="chart" class="region-chart"></div>
+        </section>
+        <div class="side">
+          <section class="panel movement" aria-labelledby="movement-title">
+            <div class="panel-heading"><div><h3 id="movement-title">등록금 변동</h3><p>학교·캠퍼스 수 기준</p></div></div>
+            <div id="movement-bar" class="movement-bar" aria-hidden="true"></div>
+            <dl id="movement-list" class="movement-list"></dl>
+          </section>
+          <section class="panel methods" aria-labelledby="methods-title">
+            <h3 id="methods-title">집계 기준</h3>
+            <p>학교명이 일치하고 두 해 모두 등록금이 양수인 곳의 단순평균입니다. 별도로 집계된 캠퍼스를 포함합니다.</p>
+            <p>공립과 국립은 원본 설립유형을 따릅니다. 전체에는 법인과 특별법 설립유형도 포함됩니다.</p>
+            <p>광주와 전남은 2026년 자료에 맞춰 ‘전남광주’로 묶었습니다.</p>
+          </section>
+        </div>
+      </div>
+    </section>
+
+    <section id="media" class="container media" aria-labelledby="media-title">
+      <div class="section-heading">
+        <h2 id="media-title">보고서와 영상</h2>
+        <p>두 자료에서 전체 분석 결과를 확인할 수 있어요.</p>
+      </div>
+      <div class="panel media-panel">
+        <div class="media-toolbar">
+          <div role="tablist" aria-label="자료 형식" class="media-tabs">
+            <button id="video-tab" role="tab" aria-selected="true" aria-controls="video-panel" type="button">모션그래픽</button>
+            <button id="pdf-tab" role="tab" aria-selected="false" aria-controls="pdf-panel" type="button" tabindex="-1">PDF 보고서</button>
+          </div>
+          <a id="open-media" rel="noopener" target="_blank">영상 새 창에서 열기 ↗</a>
+        </div>
+        <section role="tabpanel" id="video-panel" aria-labelledby="video-tab">
+          <video id="tuition-video" controls playsinline preload="metadata" aria-label="2025-2026 대학 등록금 모션그래픽"></video>
+        </section>
+        <section role="tabpanel" id="pdf-panel" aria-labelledby="pdf-tab" hidden>
+          <iframe id="tuition-pdf" title="2025-2026 대학 등록금 PDF 보고서"></iframe>
+          <p class="pdf-note">미리보기가 표시되지 않으면 ‘PDF 새 창에서 열기’를 사용하세요.</p>
+        </section>
+      </div>
+    </section>
+  </main>
+  <footer class="container site-footer"><p>자료 <span>2025.xlsx · 2026.xlsx</span></p><a href="#top">맨 위로 ↑</a></footer>
+</body>
+</html>
